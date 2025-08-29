@@ -1,0 +1,76 @@
+<div class="employee-monthly-report">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 p-0">
+        <div class="card-header py-2 px-3 border-bottom d-flex justify-content-between align-items-center bg-white">
+          <h5 class="mb-0">Monthly</h5>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <div class="common-input">
+              <input class="date-picker w-100 px-2 form-control" placeholder="From Date">
+            </div>
+            <div class="common-input">
+              <input class="date-picker w-100 px-2 form-control" placeholder="To Date">
+            </div>
+            <button class="filter-btn p-1 rounded-1 d-flex align-items-center justify-content-center">
+              Filter
+            </button>
+            <button class="clear-btn p-1 rounded-1 d-flex align-items-center justify-content-center">
+              <img src="/assets/images/svg/clear.svg" alt="" width="20" height="20">
+            </button>
+          </div>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive table-card mt-0 w-100 overflow-auto">
+            <table class="w-100">
+              <thead class="">
+                <tr>
+                  <th class="attence-th">
+                    <div class="sticky-table-th light-text ">Employee Name</div>
+                  </th>
+                  @for (date of headerData; track $index) {
+                  <th class="attence-th text-center">{{date.date}}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (emp of paginatedTableData; track $index) {
+                <tr>
+                  <td class="sticky-table">
+                    <div class="d-flex align-items-center justify-content-between Attendance-employee">
+                      <div class="d-flex align-items-center gap-2">
+                        <div class="employee-name">
+                          <span>AH</span>
+                        </div>
+                        <div>
+                          <h6 class="m-0">{{emp.name}}</h6>
+                          <p class="m-0"> {{emp.id}}</p>
+                        </div>
+                      </div>
+                      <div>
+                        9/9
+                      </div>
+                    </div>
+                  </td>
+
+                  @for (date of emp.days; track $index) {
+                  <td class="text-center">
+                    <div class="d-flex align-items-center justify-content-center" [ngClass]="{
+       'present': date.status == 'P',
+       'absent': date.status == 'AB',
+       'leave': date.status == 'L'
+     }">
+
+                      {{date.status}}
+                    </div>
+                  </td>
+                  }
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

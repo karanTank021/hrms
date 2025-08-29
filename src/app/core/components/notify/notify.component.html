@@ -1,0 +1,14 @@
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  @for (toast of notifications; track $index) {
+  <ngb-toast class="toast" role="alert" aria-live="assertive" [autohide]="true" [delay]="5000"
+    (hidden)="remove(toast)" aria-atomic="true">
+    <ng-template ngbToastHeader class="toast-header">
+      <div class="auth-logo me-auto">
+        <img class="logo-dark" src="assets/images/png/logo-p.png" alt="logo-dark" height="18" />
+      </div>
+      <small>Just now</small>
+    </ng-template>
+    {{ toast.value }}
+  </ngb-toast>
+  }
+</div>

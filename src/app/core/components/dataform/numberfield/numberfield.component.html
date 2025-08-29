@@ -1,0 +1,12 @@
+<div [formGroup]="formGroup">
+  <div class="form-input mb-4">
+    <label class="label-inp" [for]="config.key">{{config.label}}</label>
+    <input [id]="config.key" type="number" class="form-control" [formControlName]="config.key"
+      [ngClass]="{'is-valid': isSubmitted && formGroup.get(config.key)?.valid, 'is-invalid': isSubmitted && formGroup.get(config.key)?.errors}">
+    @if(isSubmitted && formGroup.get(config.key)?.errors){
+    <div class="invalid-feedback">
+      @for (validation of config.validation; track $index) { <span>{{validation.message}}</span> }
+    </div>
+    }
+  </div>
+</div>

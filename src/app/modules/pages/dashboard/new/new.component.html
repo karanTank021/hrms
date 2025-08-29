@@ -1,0 +1,19 @@
+<div class="dashboard-wrapper mt-0">
+  <div class="container-fluid px-1">
+    <div class="row">
+      @for (component of components | indexsort: 'index'; track $index) {
+      @switch (component.type) {
+      @case (componentType.NoticeBoard) { <div [ngClass]="component.class"> <com-optionview [config]="component" />
+      </div> }
+      @case (componentType.UpcomingHoliday) { <com-optionview [config]="component" /> }
+      @case (componentType.AbsentToday) { <com-optionview [config]="component" /> }
+
+      @case (componentType.QuickLinks) { <div [ngClass]="component.class"> <app-quicklinks></app-quicklinks> </div> }
+      @case (componentType.AvailableLeaves) { <div [ngClass]="component.class"> <app-leave></app-leave> </div> }
+      @case (componentType.Profile) { <div [ngClass]="component.class"> <app-profile></app-profile> </div> }
+      @case (componentType.Calendar) { <div [ngClass]="component.class"> <app-calendar></app-calendar> </div> }
+      @case (componentType.Holiday) { <div [ngClass]="component.class"> <app-holiday></app-holiday> </div> }
+      } }
+    </div>
+  </div>
+</div>

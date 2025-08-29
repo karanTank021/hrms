@@ -1,0 +1,50 @@
+<div class="container" style="max-width: 500px;">
+  <div class="d-flex justify-content-between align-items-center attendance-header py-2 px-3 position-sticky top-0 z-3">
+    <h5 class="text-center mb-4 mt-4">Leave Application</h5>
+
+  </div>
+  <form [formGroup]="leaveForm" (ngSubmit)="onSubmit()" class="bg-light p-4 rounded shadow-sm">
+    <div class="mb-3">
+      <label class="form-label fw-bold">Leave Type</label>
+      <select formControlName="leaveType" class="form-select">
+        <option value="">Select Leave Type</option>
+        <option *ngFor="let option of leaveOptions" [value]="option.value">{{ option.key }}</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">From</label>
+      <input type="date" formControlName="fromDate" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">To</label>
+      <input type="date" formControlName="toDate" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">Reason for Leave</label>
+      <textarea formControlName="reason" class="form-control" rows="4"></textarea>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-bold">File Name</label>
+      <div class="input-group">
+        <input type="file" formControlName="fileName" id="fileUpload" class="form-control visually-hidden">
+        <label for="fileUpload" class="form-control text-muted text-center border-dashed bg-white"
+          style="cursor: pointer;">
+          Select file
+        </label>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end p-2 gap-2 position-sticky bottom-0 bg-white">
+      <button type="button" class="btn btn-outline-warning btn-sm me-1">
+        <i class="bx mdi mdi-backspace me-1"></i> Reset </button>
+      <button type="button" class="btn btn-outline-danger btn-sm me-1">
+        <i class="bx mdi mdi-cancel me-1"></i> Cancel </button>
+      <button type="button" class="btn btn-outline-success btn-sm me-1" (click)="onSubmit()">
+        <i class="bx mdi mdi-content-save-all me-1"></i> Save </button>
+    </div>
+  </form>
+</div>

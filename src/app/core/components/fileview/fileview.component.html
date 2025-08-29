@@ -1,0 +1,14 @@
+@if(avatarUrl){
+<img (click)="onClick(imageModal)" [src]="avatarUrl" [ngClass]="CSSClass" class="cursor-pointer"
+  (error)="errorLoadImage()" />
+}
+
+<ng-template #imageModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Image Preview</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+  <div class="fileview-img  modal-body text-center">
+    <img [src]="avatarUrl" alt="Preview">
+  </div>
+</ng-template>

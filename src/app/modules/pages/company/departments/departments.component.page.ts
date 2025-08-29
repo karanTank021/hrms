@@ -1,0 +1,25 @@
+import { FormDefaultActions, PageConfig, TableDefaultActions, ValidatorNames, ViewType } from "@core/services/gen.model";
+
+export const DepartmentsPageConfig: PageConfig = {
+  pageTitle: "Departments",
+  apiUrl: "api/CompanyDepartment",
+  tableConfig: {
+    apiData: [],
+    isFilterable: true,
+    isServerPagination: false,
+    columnMapping: [
+      { key: "id", label: "Id", type: ViewType.Number, index: 1 },
+      { key: "name", label: "Name", type: ViewType.Text, index: 1 },
+      { key: "employeeCount", label: "Employee Count", type: ViewType.Text, index: 2 }
+    ],
+    actionMapping: [...TableDefaultActions],
+  },
+  formConfig: {
+    formData: {},
+    fieldMapping: [
+      { key: "", label: "Department Information", type: ViewType.GroupLabel, index: 1},
+      { key: "name", label: "Name", type: ViewType.Text, index: 2, validation: [{ type: ValidatorNames.Required }] }
+    ],
+    actionMapping: [...FormDefaultActions]
+  }
+}

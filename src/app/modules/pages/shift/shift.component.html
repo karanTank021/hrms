@@ -1,0 +1,23 @@
+<div class="settings-wrapper">
+    <div class="row">
+      <div class="col-12">
+        <div class="card mb-0 border-0">
+          <div class="card-body p-0">
+            <ul ngbNav #nav="ngbNav" class="nav nav-underline border-bottom px-3 py-2 pb-0"  role="tablist">
+              @for (subMenu of currentSubMenu; track $index) {
+              <li class="nav-item" ngbNavItem>
+                <a ngbNavLink class="nav-link p-2" [routerLink]="[subMenu.state]" routerLinkActive="active">
+                  <span class="d-none d-md-block">{{subMenu.name}}</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <router-outlet></router-outlet>
+                </ng-template>
+              </li>
+              }
+            </ul>
+            <div class="tab-content text-muted bg-white" [ngbNavOutlet]="nav"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

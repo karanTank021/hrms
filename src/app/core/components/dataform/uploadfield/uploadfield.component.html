@@ -1,0 +1,46 @@
+@for (file of fileList; track $index) {
+<div class="row m-0 mb-1 border c-pointer pt-2 bg-white">
+  <div class="col-2 px-1">
+    <div class="upload-img">
+      <img [src]="file.url" class="cursor-pointer avatar-md" />
+    </div>
+  </div>
+  <div class="col-10 px-1">
+    <div class="d-flex align-items-center justify-content-center g-2">
+      <span class="upload-span"> {{file.name}}</span>
+      <button type="button" class="close btn w-auto p-1" (click)="deleteTempFile(file.name)">
+        <i class="mdi mdi-trash-can"></i>
+      </button>
+    </div>
+  </div>
+  <ngb-progressbar class="mb-3" [value]="file.progress"></ngb-progressbar>
+</div>
+}
+
+@for (file of existingFiles; track $index) {
+<div class="row m-0 mb-1 border c-pointer pt-2 bg-white">
+  <div class="col-2">
+    <div class="upload-img">
+      <core-fileview [File]="file" CSSClass="avatar-sm" />
+    </div>
+  </div>
+  <div class="col-10">
+    <div class="d-flex align-items-center justify-content-center g-2">
+      <span class="upload-span"> {{file}}</span>
+      <button type="button" class="close btn w-auto p-1" (click)="deleteExistingFile(file)">
+        <i class="mdi mdi-trash-can"></i>
+      </button>
+    </div>
+  </div>
+</div>
+}
+
+@if ((!fileList || fileList.length === 0) && (!existingFiles || existingFiles.length === 0)) {
+<label for="file" class="custum-file-upload d-flex flex-column align-items-center justify-content-center mb-4 bg-white">
+  <span>{{config.label}}</span>
+  <input id="file" type="file" class="file-upload" [attr.accept]="config.fileType" (change)="onUpload($event)">
+</label>
+<div class="invalid-feedback">
+  @for (validation of config.validation; track $index) { <span>{{validation.message}}</span> }
+</div>
+}

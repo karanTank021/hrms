@@ -1,0 +1,12 @@
+<div class="form-input mb-4" [formGroup]="formGroup">
+  <div class="form-check mb-2">
+    <input [id]="config.key" type="checkbox" class="form-check-input" [formControlName]="config.key"
+      [ngClass]="{'is-valid': isSubmitted && formGroup.get(config.key)?.valid, 'is-invalid': isSubmitted && formGroup.get(config.key)?.errors}">
+    <label class="form-check-label" [for]="config.key">{{config.label}}</label>
+    @if(isSubmitted && formGroup.get(config.key)?.errors){
+    <div class="invalid-feedback">
+      @for (validation of config.validation; track $index) { <span>{{validation.message}}</span> }
+    </div>
+    }
+  </div>
+</div>

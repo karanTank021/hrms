@@ -1,0 +1,18 @@
+<div class="row m-0">
+  <div class="card overflow-hidden m-0 p-0 border-0">
+    <com-datahead [crudService]="crudService"></com-datahead>
+    <div class="card-body p-0">
+      @if (crudService.isFormVisible) {
+      <div class="h-100">
+        <core-dataform [formConfig]="crudService.pageConfig.formConfig" [formGroup]="crudService.dataForm"
+          [isSubmitted]="crudService.isFormSubmitted" (actionData)="crudService.actionEvent($event)" />
+      </div>
+      }@else {
+      <div class="table-responsive table-card mt-0 w-100 overflow-auto">
+        <core-datatable [tableConfig]="crudService.pageConfig.tableConfig"
+          (actionData)="crudService.actionEvent($event)" />
+      </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+//
+// card.scss
+//
+
+.card {
+  box-shadow: $box-shadow-sm;
+  margin-bottom: $grid-gutter-width;
+}
+
+.card-header {
+  border-bottom: 1px solid var(--#{$prefix}border-color);
+  .btn-danger img {
+    transform: rotate(45deg);
+  }
+  h5{
+     color: #212529;
+  }
+  input{
+     height: 30px;
+  }
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.card-h-full {
+  height: calc(100% - #{$grid-gutter-width});
+}

@@ -1,0 +1,46 @@
+<div class="auth-main d-flex flex-column h-100">
+  <div class="p-3 d-flex flex-column align-items-center justify-content-center h-100">
+    <form [formGroup]="dataForm" (ngSubmit)="login()">
+      <div class="login-content">
+        <div class="header">
+          <h1 class="fs-2 mb-0">Sign In Your Account</h1>
+          <p class="py-3 mb-0">Welcome Back! Please Sign In to access Phinix.</p>
+        </div>
+        <div class="input-filed mt-2">
+          <div class="d-flex flex-column mb-2">
+            <label class="mb-1">Username</label>
+            <input class="form-control" type="text" formControlName="username" />
+            @if (formControls['username'].touched && formControls['username'].invalid) {
+            <div>
+              @if (formControls['username'].errors?.['required']) {
+              <small class="text-danger">Username is required.</small>
+              }
+            </div>
+            }
+          </div>
+          <div class="d-flex flex-column">
+            <label class="mb-1">Password</label>
+            <input class="form-control" type="password" formControlName="password" />
+            @if (formControls['password'].touched && formControls['password'].invalid) {
+            <div>
+              @if (formControls['password'].errors?.['required']) {
+              <small class="text-danger">Password is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+        <div class="submit-btn">
+          <p class="my-0 py-2 text-end"><a routerLink="/auth/forgot">Forgot Password?</a></p>
+          <button type="submit" class="w-100">Login</button>
+          <p class="text-center">Don’t have an account?
+            <span><a routerLink="/auth/signup">Sign Up</a></span>
+          </p>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="Copyright text-center">
+    <p>Copyright © 2020-2025 Syfrox Company. All rights reserved.</p>
+  </div>
+</div>

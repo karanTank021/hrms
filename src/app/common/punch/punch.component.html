@@ -1,0 +1,46 @@
+<div class="timing-sidebar">
+  <div class="card h-100 px-3 py-4 mb-0 rounded-0">
+    <div class="main-employee-info">
+      <div class="d-flex flex-column justify-content-center align-items-center gap-3 text-center employee-profile">
+        <div class="emp-icon">
+          <core-avatar
+            [Avatar]="authService.currentUser && authService.currentUser.name ? authService.currentUser.name : 'PH'"
+            [Image]="authService.currentUser && authService.currentUser.profileUrl ? authService.currentUser.profileUrl : ''"
+            CSSClass="rounded-circle" />
+        </div>
+        <div class="emp-name">
+          <h5 class="mb-1">
+            {{authService.currentUser && authService.currentUser.name ? authService.currentUser.name : ''}}</h5>
+          <span>{{authService.currentUser?.role?.name}}</span>
+        </div>
+      </div>
+      <div class="main-employee-time mt-3">
+        <ul ngbNav class="nav nav-underline border-bottom py-2 gap-0" role="tablist">
+          <li class="nav-item w-50 text-center" ngbNavItem>
+            <a ngbNavLink class="nav-link p-2 cursor-pointer" data-bs-toggle="tab" role="tab">
+              <span class="d-none d-md-block">My Timing</span>
+            </a>
+          </li>
+          <li class="nav-item w-50 text-center" ngbNavItem>
+            <a ngbNavLink class="nav-link p-2 cursor-pointer" data-bs-toggle="tab" role="tab">
+              <span class="d-none d-md-block">Punches</span>
+            </a>
+          </li>
+        </ul>
+        <div class="d-flex justify-content-around align-items-center p-2 time">
+          <div class="text-center current-time">
+            <p class="m-0">Current Time</p>
+            <span class="m-0">{{currentTime}}</span>
+          </div>
+          <div class="text-center Break-time">
+            <p class="m-0">Break Time</p>
+            <span class="m-0">{{breakTime}}</span>
+          </div>
+        </div>
+        <div class="time-btn mt-2 d-flex">
+          <button type="button" class="w-100" [ngClass]="isPunchIn ? 'clock-out' : 'clock-in'" (click)="punch()">
+            {{isPunchIn ? 'CLOCK OUT' : 'CLOCK IN'}}
+          </button>
+        </div>
+      </div>
+    </div>

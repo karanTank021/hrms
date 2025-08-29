@@ -1,0 +1,32 @@
+@if(config) {
+<div class="card overflow-hidden dashboard-box card-border mb-2 rounded-0 m-0">
+  <div class="card-header p-2">
+    <div class="d-flex align-items-center justify-content-between w-100 h-100">
+      <h5 class="card-title text-black mb-0 fs-14">{{ config.title }} </h5>
+    </div>
+  </div>
+  <div class="card-body m-0 p-0 birthday-box">
+    <div class="list-group list-group-flush">
+      @for (item of config.data; track $index) {
+      <a class="list-group-item px-2 py-1 border-bottom-0">
+        <div class="d-flex justify-content-between align-items-center ">
+          <div class="me-2 d-flex">
+            <div class="flex-shrink-0 me-2">
+              <core-avatar [Avatar]="item && item.firstValue ? item.firstValue : config.title"
+                [Image]="item && item.image ? item.image : ''" CSSClass="rounded-circle" />
+            </div>
+            <div class="flex-grow-1 ">
+              <h5 class=" mb-0"> {{ item.firstValue }}</h5>
+              <p class="admin-p text-muted mb-0 fs-13">{{ item.secondValue }}</p>
+            </div>
+          </div>
+          <div>
+            <p class="date-data text-muted mb-0"> {{ item.thirdValue }} </p>
+          </div>
+        </div>
+      </a>
+      }
+    </div>
+  </div>
+</div>
+}

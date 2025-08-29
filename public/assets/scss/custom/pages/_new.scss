@@ -1,0 +1,86 @@
+// ----------profile------------
+.profile-wrapper {
+   .tab-content {
+      height: 165px;
+      overflow: auto;
+      scrollbar-width: none;
+
+      @media (max-width : 1399px) {
+         height: 128px;
+      }
+   }
+}
+
+// -----------------holiday---------
+.holiday-wrapper {
+   .holiday-date {
+      background-color: $gray-600;
+      height: 40px;
+      width: 40px;
+      border-radius: 8px;
+   }
+
+   .tab-content {
+      height: 300px;
+      overflow: auto;
+      scrollbar-width: none;
+   }
+}
+
+// --------------calendar-------------
+.calendar-card {
+   height: 390px !important;
+   overflow: auto;
+}
+
+// --------------leave----------------
+.leave-card {
+   height: 429px !important;
+   overflow: auto;
+   scrollbar-width: none;
+
+   .card-header {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      background-color: $light-gray;
+   }
+
+   .pdf-icon {
+      border-radius: 6px;
+      border: 1px solid $gray-500;
+      padding: 5px 7px;
+      width: fit-content;
+      cursor: pointer;
+   }
+
+   .leave-table {
+      height: 228px;
+      overflow: auto;
+   }
+
+   .leave-btn {
+      background-color: $gray-300;
+      padding: 10px 15px;
+      border-radius: 6px;
+      border: 1px solid $gray-400;
+      color: $black;
+      cursor: pointer;
+   }
+}
+
+// -----------home------------
+.home-box {
+   border: 1px solid $gray-300;
+   border-radius: 6px;
+   cursor: pointer;
+   box-shadow: 0 0 10px 0 rgb(0 0 0 / 10%);
+
+   h6 {
+      white-space: nowrap;
+
+      @media (max-width: 1200px) {
+         font-size: 11px !important;
+      }
+   }
+}

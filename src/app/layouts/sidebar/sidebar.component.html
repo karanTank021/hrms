@@ -1,0 +1,22 @@
+<div class="sidebar shadow-sm bg-white position-unset p-0">
+  <div class="d-flex justify-content-center align-items-center py-3">
+    <core-avatar [Avatar]="authService.currentUser && authService.currentUser.name ? authService.currentUser.name : ''"
+      [Image]="authService.currentUser && authService.currentUser.profileUrl ? authService.currentUser.profileUrl : ''"
+      CSSClass="rounded-circle" />
+  </div>
+  <div class="navigation overflow-auto hide-scrollbar">
+    <ul class="p-0 position-relative main-menu">
+      @for (menu of currentMenu; track $index) {
+      <li
+        class="main-data d-flex justify-content-center align-items-center flex-column text-center position-relative cursor-pointer"
+        [routerLink]="[menu.state]" routerLinkActive="menu-active">
+           <img class="menu-image" [src]="`/assets/images/png/${menu.icon}`" alt="" />
+        <span class="fs-13 mt-2">{{ menu.name }}</span>
+      </li>
+      }
+    </ul>
+  </div>
+  <div class="d-flex justify-content-center align-items-center flex-column g-2 py-3">
+      <img src="/assets/images/svg/sidebar-grid-dots.svg" alt="" width="35" height="35" >
+  </div>
+</div>

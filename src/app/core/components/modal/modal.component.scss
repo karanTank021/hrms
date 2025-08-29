@@ -1,0 +1,33 @@
+/* modal.component.scss */
+.modal-dialog {
+  position: fixed;         /* Fix it relative to the viewport */
+  right: 0;                /* Align it to the right */
+  transform: translateY(-50%);  /* Fine-tune the centering */
+  max-width: 100%;         /* Make it responsive */
+  width: 400px;
+}
+
+.modal-content {
+  border-radius: 0px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  height: 100vh;         /* Set the width of the modal */
+
+}
+
+.modal-header {
+  background-color: #f1f1f1;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+/* Optionally add transition effects for opening the modal smoothly */
+.modal.fade .modal-dialog {
+  transform: translateX(100%);
+}
+
+.modal.fade.show .modal-dialog {
+  transform: translateX(0);
+}

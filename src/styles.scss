@@ -1,0 +1,105 @@
+/* You can add global styles to this file, and also import other style files */
+@use "../public/assets/scss/app.scss" as *;
+@use "../public/assets/scss/icons.scss" as *;
+
+* {
+  font-family:"Nunito Sans", sans-serif;
+}
+
+// bs-datepicker-container {
+//   .theme-green {
+//     .bs-datepicker-head {
+//       background-color: #287f71 !important;
+//     }
+
+//     .bs-datepicker-body table td .selected {
+//       background-color: #287f71 !important;
+//     }
+//   }
+// }
+// .theme-green .bs-datepicker-head {
+//   background-color: #287f71 !important;
+// }
+
+// .bs-datepicker-body table td .selected {
+//   background-color: #287f71 !important;
+// }
+
+.bs-datepicker {
+  box-shadow: none !important;
+}
+
+.bs-datepicker-container {
+  padding: 0px !important;
+}
+.dashboard-datepicker {
+  .bs-media-container {
+    width: 100% !important;
+    min-width: 350px !important;
+    display: block !important;
+  }
+}
+
+.card {
+  height: $card-height;
+}
+.card-header{
+   height: 50px;
+}
+.modal-header {
+  background-color: $gray-300;
+}
+.row {
+  margin-top: 0;
+  .col-12 {
+    margin-top: 0;
+  }
+}
+
+.btn-blue {
+  background-color: $gray-700;
+  width: 30px;
+  height: 30px;
+  &:hover {
+    background-color: $gray-800;
+  }
+}
+.btn{
+   position: relative;
+   z-index: 999;
+}
+.btn:active{
+  background-color: $gray-800 !important;
+}
+.btn-danger {
+  width: 32px;
+  height: 32px;
+}
+.filter-btn{
+   width: 70px;
+   height: 30px;
+   border: 1px solid $green;
+   color: $green !important;
+   background-color: transparent;
+}
+.clear-btn{
+  height: 30px !important;
+  width: 30px !important;
+  border: 1px solid $red !important;
+  background-color: transparent;
+}
+
+.form-check-input{
+   &:checked {
+      background-color: $gray-600;
+      border-color: $gray-600;
+    }
+    &:focus {
+      border-color: $gray-600;
+      box-shadow: none;
+    }
+}
+::-webkit-scrollbar{
+  height: 5px !important;
+	background-color: #F5F5F5;
+}

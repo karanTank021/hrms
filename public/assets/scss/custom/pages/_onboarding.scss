@@ -1,0 +1,125 @@
+.onboarding-wrapper {
+  height: 100vh;
+  background: $theme-color-white;
+
+  .onboarding-sidebar {
+    // background: $theme-color-white;
+    // border-left: 1px solid $theme-color-white;
+    height: 100vh;
+    box-shadow: 0 0.125rem 1rem rgba(0, 0, 0, 0.04);
+    background: url(../../../images/svg/auth-bg.svg) #1e2538;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    .logo {
+      img {
+        height: 70px;
+        width: 70px;
+      }
+    }
+
+    .list {
+      overflow: auto;
+      scrollbar-width: none;
+    }
+
+    ul {
+      li {
+        list-style: none;
+        // color: $theme-color-light;
+        color: $white;
+        position: relative;
+        cursor: pointer;
+        padding: 10px 10px 10px 15px;
+        margin: 7px;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        transition: all 0.3s ease-in-out;
+
+        &.profile-active {
+          &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            // background-color: $gray-700;
+            border-radius: 10px;
+          }
+
+          // background: linear-gradient(90deg,
+          //   $gray-200,
+          //   $gray-100 );
+          font-weight: 600;
+        }
+
+        &:hover {
+          // background: linear-gradient(90deg,
+          //     $gray-200,
+          //     $gray-100 );
+          border: 1px solid #8a8a8a;
+          background-color: #8a8a8a;
+          border-radius: 5px;
+          margin: 7px;
+
+          &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            // background-color: $gray-700;
+            border-radius: 10px;
+          }
+        }
+
+        p {
+          font-size: 17px;
+        }
+      }
+    }
+    .log-out{
+      p{
+        cursor: pointer;
+      }
+   }
+  }
+
+  .onboarding-body-wrapper {
+    .onboarding-header {
+      height: 80px;
+      background: $theme-color-white;
+      border-bottom: 1px solid $gray-300;
+      // box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.04);
+
+      h5 {
+        color: $theme-color-light;
+        font-weight: 500;
+        letter-spacing: 0.1px;
+      }
+    }
+
+    .onboarding-body {
+      height: calc(100vh - 85px);
+      background: $theme-color-white;
+
+      .onboarding-data {
+        height: calc(100vh - 155px);
+      }
+
+      .onboarding-footer {
+        border-top: 1px solid $gray-300;
+
+        button {
+          background-color: $gray-500;
+          border: none;
+          padding: 6px 20px;
+          color: $white;
+          border-radius: 6px;
+        }
+      }
+    }
+  }
+}

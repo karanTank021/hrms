@@ -1,0 +1,22 @@
+//
+// pagination.scss
+//
+
+.pagination {
+  .page-link.active,
+  .active > .page-link {
+    background-color: $gray-700;
+    border-color: $gray-700;
+    color: $white;
+
+  }
+  .page-link{
+    color: $gray-700;
+    &:focus {
+      box-shadow: none;
+    }
+  }
+  a {
+    line-height: $line-height-sm !important;
+  }
+}

@@ -1,0 +1,61 @@
+<div class="auth-main d-flex flex-column h-100">
+  <div class="p-3 d-flex flex-column align-items-center justify-content-center h-100">
+    <form [formGroup]="dataForm" (ngSubmit)="reset()">
+      <div class="login-content">
+        <div class="header">
+          <h1 class="fs-2 mb-0">Reset Password ?</h1>
+          <p class="py-3 mb-0">Enter the temporary password associated with your account and create a new password.</p>
+        </div>
+        <div class="input-filed mt-2">
+          <div class="d-flex flex-column mb-2">
+            <label class="mb-1">Temporary Password</label>
+            <input class="form-control" type="password" formControlName="currentPassword" />
+            @if (formControls['currentPassword'].touched && formControls['currentPassword'].invalid) {
+            <div>
+              @if (formControls['currentPassword'].errors?.['required']) {
+              <small class="text-danger">Password is required.</small>
+              }
+            </div>
+            }
+          </div>
+          <div class="d-flex flex-column mb-2">
+            <label class="mb-1">New Password</label>
+            <input class="form-control" type="password" formControlName="newPassword" />
+            @if (formControls['newPassword'].touched && formControls['newPassword'].invalid) {
+            <div>
+              @if (formControls['newPassword'].errors?.['required']) {
+              <small class="text-danger">Password is required.</small>
+              }
+            </div>
+            }
+          </div>
+          <div class="d-flex flex-column">
+            <label class="mb-1">Confirm Password</label>
+            <input class="form-control" type="password" formControlName="confirmPassword" />
+            @if (formControls['confirmPassword'].touched && formControls['confirmPassword'].invalid) {
+            <div>
+              @if (formControls['confirmPassword'].errors?.['required']) {
+              <small class="text-danger">Confirm Password is required.</small>
+              }
+            </div>
+            }
+            <div>
+              @if (formControls['confirmPassword'].touched &&
+              formControls['confirmPassword'].errors?.['passwordMismatch']) {
+              <small class="text-danger"> Passwords do not match.</small>}
+            </div>
+          </div>
+        </div>
+        <div class="submit-btn mt-3">
+          <button type="submit" class="w-100">Reset</button>
+          <p class="text-center">Already have an account?
+            <a routerLink="/auth">Sign In</a>
+          </p>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="Copyright text-center">
+    <p>Copyright © 2020-2025 Syfrox Company. All rights reserved.</p>
+  </div>
+</div>

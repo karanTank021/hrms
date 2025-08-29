@@ -1,0 +1,66 @@
+<!-- <form class="forgot-form" [formGroup]="logInForm">
+	<div class="form-group ">
+		<label for="emailaddress" class="form-label">Email address</label>
+		<input class="form-control" type="email" formControlName="username" id="emailaddress" required=""
+			placeholder="Enter your email" />
+	</div>
+	<div class="form-group ">
+		<div class="mt-4">
+			<div class="d-grid">
+				<button class="reset-btn  btn bg-light-purplue white-text border-light-purplue" type="submit"
+					[routerLink]="['/auth/reset-password']" routerLinkActive="router-link-active">
+					Reset Password
+				</button>
+			</div>
+		</div>
+	</div>
+	<div class="text-center text-muted">
+		<p class="mb-0">
+			Don’t have an account ?<a type="button" class="ms-1 light-purplue-text" [routerLink]="['/auth/register']"
+				routerLinkActive="router-link-active"> Sign Up</a>
+		</p>
+	</div>
+</form> -->
+
+<div class="auth-main d-flex flex-column h-100">
+  <div class="p-3 d-flex flex-column align-items-center justify-content-center h-100">
+    <form [formGroup]="logInForm" (ngSubmit)="onSubmit()">
+      <div class="login-content">
+        <div class="header">
+          <h1 class="fs-2 mb-0">Forgot Password?</h1>
+          <p class="py-3 mb-0">
+            Enter the email address associated with your account and we will send you the link to reset password.
+          </p>
+        </div>
+
+        <div class="d-flex flex-column mb-2">
+          <label class="mb-1">Email Address</label>
+          <input type="email" class="form-control" formControlName="email" placeholder="Enter your email" />
+
+          <!-- Required error -->
+          <small class="text-danger"
+            *ngIf="logInForm.get('email')?.touched && logInForm.get('email')?.errors?.['required']">
+            Email is required
+          </small>
+          <!-- Regex error -->
+          <small class="text-danger"
+            *ngIf="logInForm.get('email')?.touched && logInForm.get('email')?.errors?.['pattern']">
+            Please enter a valid email address
+          </small>
+        </div>
+
+         <div class="submit-btn mt-3">
+           <button type="submit" class="w-100 btn btn-primary">Submit</button>
+          <p class="text-center">
+            Remember Password ?
+            <a routerLink="/auth">Sign In</a>
+          </p>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="Copyright text-center">
+    <p>Copyright © 2020-2025 Syfrox Company. All rights reserved.</p>
+  </div>
+</div>

@@ -1,0 +1,189 @@
+.dashboard-wrapper {
+  .row {
+    margin: 0 -0.3rem;
+  }
+  .card {
+    &.dashboard-box{
+      height: 275px;
+      overflow: auto;
+      scrollbar-width: none;
+    }
+  }
+  .card-header {
+    min-height: 40px;
+    vertical-align: middle;
+  }
+  .card-body {
+    .list-group {
+      height: 233px;
+      overflow: auto;
+      scrollbar-width: none;
+      .list-group-item {
+        h5 {
+          font-size: 14px;
+          font-weight: 600;
+          color: #000;
+          text-transform: capitalize;
+        }
+        img {
+          width: 36px;
+          height: 36px;
+        }
+        .admin-p {
+          max-width: 120px;
+          text-overflow: ellipsis;
+          -webkit-line-clamp: 1;
+          text-wrap: nowrap;
+          overflow: hidden;
+          font-weight: 500;
+          text-transform: capitalize;
+        }
+        .date-data {
+          font-size: 12px;
+          font-weight: 500;
+          text-transform: capitalize;
+        }
+      }
+    }
+  }
+  .dashboard-l {
+    height: 100%;
+    overflow: auto;
+    max-height: calc(100vh - 84px);
+    @media (max-width: 991px) {
+      max-height: 100%;
+    }
+  }
+  .dashboard-r {
+    position: sticky;
+    top: 0px;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(100vh - 84px);
+    @media (max-width: 991px) {
+      position: unset;
+      max-height: 100%;
+    }
+    .check-in-main {
+      @media (max-width: 991px) {
+        display: none;
+      }
+    }
+    .main-employee-info {
+      .employee-profile {
+        .emp-icon {
+          .emp {
+            height: 85px;
+            width: 85px;
+            background-color: $gray-600;
+            color: $white;
+            border-radius: 50%;
+            font-size: 20px;
+            border: 5px solid $white;
+            box-shadow: 0 0 20px rgb(204 204 204 / 80%);
+
+            @media (max-width: 575px) {
+              height: 55px;
+              width: 55px;
+              font-size: 18px;
+            }
+          }
+        }
+        .emp-name {
+          h5 {
+            font-size: 18px;
+            color: $gray-800;
+          }
+          span {
+            font-size: 14px;
+            color: $gray-700;
+          }
+        }
+      }
+      .main-employee-time {
+        h5 {
+          font-size: 15px;
+          &::before {
+            position: absolute;
+            left: 0;
+            content: "";
+            width: 4px;
+            height: 24px;
+            background: $gray-600;
+            border-radius: 0 10px 10px 0;
+          }
+        }
+        .time {
+          border: 1px solid $gray-600;
+          position: relative;
+          &::before {
+            position: absolute;
+            content: "";
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 45px;
+            color: $gray-600;
+            border: 1px solid $gray-600;
+          }
+          .current-time,
+          .Break-time {
+            p {
+              font-size: 14px;
+              font-weight: 600;
+            }
+            span {
+              font-size: 13px;
+              color: $gray-600;
+            }
+          }
+          .current-time {
+            p {
+              color: $green-500;
+            }
+          }
+          .Break-time {
+            p {
+              color: $red-500;
+            }
+          }
+        }
+        .time-btn {
+          button {
+            padding: 10px 13px;
+            width: 50%;
+            border: 1px solid $gray-600;
+            color: $gray-600;
+            font-weight: 600;
+            font-size: 14px;
+            background-color: transparent;
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+
+            &:hover ,&.filter-button.active{
+              background-color: $gray-600;
+              color: #fff;
+              border: 1px solid $gray-600;
+            }
+          }
+        }
+      }
+    }
+  }
+  .avtar-shape {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: $gray-600;
+    .avtar-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: $white;
+      text-transform: uppercase;
+    }
+  }
+}
+
+
+

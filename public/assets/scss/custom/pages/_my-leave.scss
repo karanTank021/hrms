@@ -1,0 +1,48 @@
+.leave-box{
+  height: 205px !important;
+  .leave-main {
+      .balance-wrap {
+        width: 33.33%;
+        h5.leave-type {
+          font-size: 15px;
+          font-weight: 600;
+          color: #000;
+          padding: 10px;
+          text-align: center;
+          background: $gray-400;
+          margin-bottom: 10px !important;
+          text-transform: uppercase;
+        }
+        .leave-type-data {
+          border-left: 1px solid #e0e7ff;
+
+          .leave-type-b {
+            position: relative;
+            &::after {
+              position: absolute;
+              content: "";
+              bottom: 0;
+              left: 50%;
+              transform: translateX(-50%);
+              width: 100px;
+              height: 1px;
+              background: linear-gradient(
+                90deg,
+                rgb(0 122 255 / 8%),
+                rgb(83 121 246 / 32%),
+                rgb(0 122 255 / 8%)
+              );
+            }
+            .leave-booked,.leave-balance{
+              text-transform: capitalize;
+            }
+          }
+        }
+        &:first-child {
+          .leave-type-data {
+            border-left: 0;
+          }
+        }
+      }
+    }
+}

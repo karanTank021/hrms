@@ -1,0 +1,10 @@
+
+::ng-deep .content-wrapper{
+  width: 100% !important;
+  height: calc(100vh - 60px);
+  margin-left: 0px !important;
+  padding: 12px 0;
+  margin-top: 60px;
+  transition: all 0.1s ease-out;
+  overflow: auto !important;
+}

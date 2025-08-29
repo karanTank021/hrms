@@ -1,0 +1,16 @@
+//
+// tabs.scss
+//
+
+.nav-tabs-custom {
+    border-bottom: 2px solid $gray-200;
+}
+.nav{
+  gap: 5px;
+  .nav-link{
+    span{
+      font-size: 14px;
+      color: $gray-600;
+    }
+  }
+}

@@ -1,0 +1,211 @@
+//
+// tables.scss
+//
+
+.table-traffic td {
+  font-weight: 400;
+  vertical-align: middle;
+  font-size: 14px;
+  padding: 11px 11px;
+}
+
+.table-traffic thead th {
+  padding: 0px 11px;
+  // background-color: $white;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.table-traffic tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-traffic tr th:first-child,
+.table-traffic tr td:first-child {
+  padding-left: 1.25rem;
+}
+
+.table-traffic tr th:last-child,
+.table-traffic tr td:last-child {
+  padding-right: 1.25rem;
+}
+
+//
+// table stock
+//
+.table-stock td {
+  font-weight: 400;
+  vertical-align: middle;
+  font-size: 14px;
+  padding: 13px 13px;
+}
+
+.table-stock thead th {
+  padding: 0px 11px;
+  // background-color: $white;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.table-stock tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-stock tr th:first-child,
+.table-stock tr td:first-child {
+  padding-left: 1.25rem;
+}
+
+.table-stock tr th:last-child,
+.table-stock tr td:last-child {
+  padding-right: 1.25rem;
+}
+
+//
+.table-card td {
+  font-weight: 400;
+  vertical-align: middle;
+  font-size: 14px;
+  padding: 0.75rem 0.6rem;
+}
+.table-card th {
+  padding: 0.75rem 0.6rem;
+}
+.table-card thead th {
+  font-weight: 600;
+}
+
+.table-centered {
+  max-height: calc(100vh - 183px);
+  .table {
+    thead {
+      position: sticky;
+      top: 0;
+      left: 0;
+      tr {
+        th {
+          font-size: 14px;
+          background-color: $light-gray;
+          cursor: pointer;
+          .sort {
+            i {
+              filter: opacity(0.2);
+              float: right;
+              cursor: pointer;
+              &:hover,
+              &.sort-active {
+                filter: opacity(1);
+              }
+            }
+          }
+        }
+      }
+    }
+    tbody {
+      tr {
+        &:hover {
+          background-color: $gray-100;
+        }
+        td {
+          border-bottom: 1px solid $theme-grey-light;
+          background-color: transparent;
+          font-size: 14px;
+          .upload-file {
+            width: 30px;
+            height: 30px;
+          }
+        }
+      }
+    }
+    tfoot{
+      position: sticky;
+      bottom: 0;
+      z-index: 99;
+        tr{
+          td{
+            font-size: 14px;
+            background-color: $light-gray;
+            cursor: pointer;
+            font-weight: 600;
+          }
+        }
+    }
+  }
+}
+
+.form-check {
+  padding-left: 0;
+  margin-bottom: 0;
+  .form-check-input {
+    margin-left: 0;
+    margin-right: 6px;
+    cursor: pointer;
+    &:checked {
+      background-color: $gray-600;
+      border-color: $gray-600;
+    }
+    &:focus {
+      border-color: $gray-600;
+      box-shadow: none;
+    }
+  }
+  .form-check-label {
+    font-size: 14px;
+    text-transform: capitalize;
+  }
+}
+.generic-check {
+  background-color: $white;
+  min-height: 31px;
+  border: 1px solid $gray-300;
+  padding: 4px 8px;
+}
+
+.sub-tr {
+  position: relative;
+  background: #f4f4f4;
+  &::after {
+    position: absolute;
+    content: "";
+    bottom: 40px;
+    left: 11px;
+    width: 3%;
+    height: 96%;
+    background: transparent;
+    border-left: 2px dotted #cbcbcb;
+    border-bottom: 2px dotted #cbcbcb;
+    z-index: 0;
+    border-radius: 0 0 0 6px;
+  }
+  &:hover {
+    background: #f4f4f4 !important;
+  }
+  .sub-table {
+    position: relative;
+    z-index: 1;
+    table {
+      tbody {
+        tr {
+          td {
+            background: #fff;
+            min-height: 40px;
+            height: 40px;
+            border-bottom-color: $gray-300;
+          }
+        }
+      }
+    }
+  }
+}
+
+.permission-table{
+  tbody{
+    td{
+      &:first-child{
+        width: 27%;
+      }
+    }
+  }
+}

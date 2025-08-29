@@ -1,0 +1,65 @@
+<div class="leave-card card h-100 mb-0 rounded-0 mb-2">
+  <div class="card-header">
+    <div class="d-flex align-items-center mt-1">
+      <h5 class="card-title text-black mb-0">Quick Links</h5>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="row pt-3">
+      <div class="col-xxl-4 col-md-6 col-sm-6 px-3 py-2">
+        <div class="home-box text-center px-2 py-3 gap-2" (click)="onAddDepartment(applyLeave)">
+          <img src="assets/images/png/apply.png" alt="" height="50" width="50">
+          <h6 class="fs-13 mb-0 mt-1">Leave</h6>
+        </div>
+      </div>
+      <div class="col-xxl-4 col-md-6 col-sm-6 px-3 py-2">
+        <div class="home-box text-center px-2 py-3 gap-2">
+          <img src="assets/images/png/regulazation.png" alt="" height="50" width="50">
+          <h6 class="fs-13 mb-0 mt-1">Regularization</h6>
+        </div>
+      </div>
+      <div class="col-xxl-4 col-md-6 col-sm-6 px-3 py-2">
+        <div class="home-box text-center px-2 py-3 gap-2">
+          <img src="assets/images/png/comoff.png" alt="" height="50" width="50">
+          <h6 class="fs-13 mb-0 mt-1">Apply Compoff</h6>
+        </div>
+      </div>
+      <div class="col-xxl-4 col-md-6 col-sm-6 px-3 py-2">
+        <div class="home-box text-center px-2 py-3 gap-2">
+          <img src="assets/images/png/profile-setting.png" alt="" height="50" width="50">
+          <h6 class="fs-13 mb-0 mt-1">Profile Settings</h6>
+        </div>
+      </div>
+      <div class="col-xxl-4 col-md-6 col-sm-6 px-3 py-2">
+        <div class="home-box text-center px-2 py-3 gap-2">
+          <img src="assets/images/png/punch-report.png" alt="" height="50" width="50">
+          <h6 class="fs-13 mb-0 mt-1">Punch Report</h6>
+        </div>
+      </div>
+      <div class="col-xxl-4 col-md-6 col-sm-6 px-3 py-2">
+        <div class="home-box text-center px-2 py-3 gap-2">
+          <img src="assets/images/png/dashboard-emp.png" alt="" height="50" width="50">
+          <h6 class="fs-13 mb-0 mt-1">Dashboard</h6>
+        </div>
+      </div>
+      <div class="col-xxl-4 col-md-6 col-sm-6 px-3 py-2">
+        <div class="home-box text-center px-2 py-3 gap-2">
+          <img src="assets/images/svg/apply-special-requests.svg" alt="" height="50" width="50">
+          <h6 class="fs-13 mb-0 mt-1">Special Requests</h6>
+        </div>
+      </div>
+      <div class="col-xxl-4 col-md-6 col-sm-6 px-3 py-2">
+        <div class="home-box text-center px-2 py-3 gap-2">
+          <img src="assets/images/png/overtime.png" alt="" height="50" width="50">
+          <h6 class="fs-13 mb-0 mt-1">OverTime</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<ng-template #applyLeave let-offcanvas class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight"
+    aria-labelledby="offcanvasRightLabel">
+    <app-apply-leave ></app-apply-leave>
+</ng-template>

@@ -1,0 +1,179 @@
+//  Time Line Page
+.timeline-wrap {
+  overflow: auto;
+  height: calc(100vh - 285px);
+  overflow-x: hidden;
+  .card {
+    height: calc(100vh - 306px) !important;
+    overflow: auto;
+    .timeline-page {
+      &:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 95%;
+        margin: auto;
+        width: 1px;
+        border: 1px dashed $gray-300;
+
+        @media (max-width: 575px) {
+          display: none;
+        }
+      }
+      .timeline-section {
+
+        @media (max-width: 575px) {
+          &:nth-child(even) {
+            .row {
+              flex-direction: column-reverse;
+            }
+          }
+        }
+
+        .label-left {
+          float: right;
+          margin-right: 15px;
+          @media (max-width: 575px) {
+            margin-right: 0;
+            float: left;
+          }
+          &:after {
+            right: -34px;
+          }
+        }
+        .label-right {
+          float: left;
+          margin-left: 15px;
+          @media (max-width: 575px) {
+            margin-left: 0;
+          }
+          &:after {
+            left: -34px;
+          }
+        }
+        .description-right {
+          margin-top: 10px;
+          margin-bottom: 10px;
+          margin-left: 15px;
+          text-align: left;
+          height: auto !important;
+          @media (max-width: 575px) {
+            margin-top: 0;
+            margin-bottom: 10px;
+            margin-left: 0;
+          }
+        }
+        .description-left {
+          margin-top: 10px;
+          margin-bottom: 10px;
+          margin-right: 15px;
+          text-align: right;
+          height: auto !important;
+          @media (max-width: 575px) {
+            margin-top: 0;
+            margin-bottom: 10px;
+            margin-right: 0;
+            text-align: left;
+          }
+        }
+        .title {
+          font-size: 16px;
+          font-weight: 500;
+        }
+        .timeline-subtitle {
+          font-size: 14px;
+          color: $gray-300;
+        }
+        .label-left,
+        .label-right {
+          margin-top: 20px;
+          margin-right: 15px;
+          background-color: $gray-200;
+          @media (max-width: 575px) {
+            margin-top: 0;
+            margin-right: 0;
+            margin-bottom: 10px;
+          }
+          &:after {
+            content: "";
+            position: absolute;
+            top: 12px;
+            width: 16px;
+            height: 16px;
+            z-index: 1;
+            background-color: $gray-500;
+            border-radius: 50%;
+            @media (max-width: 575px) {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+
+    //  Basic Time line
+    .simple-timeline {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      padding: 0;
+      list-style: none;
+      .timeline-item {
+        position: relative;
+        padding-left: 1.4rem;
+        border-left: 1px solid $gray-300;
+        .timeline-dot {
+          position: absolute;
+          left: -0.38rem;
+          top: 0;
+          z-index: 2;
+          display: block;
+          height: 0.75rem;
+          width: 0.75rem;
+          border-radius: 50%;
+          background-color: $gray-500;
+        }
+        .timeline-time {
+          position: relative;
+          width: 100%;
+          min-height: 4rem;
+          margin-bottom: 7px;
+          .timeline-header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            h5 {
+              font-size: 16px;
+              font-weight: 700;
+            }
+          }
+          p {
+            font-size: 14px;
+          }
+          .avatar-group .avatar-sm {
+            margin-left: -0.8rem;
+          }
+          .avatar-sm .avatar-initial {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+        }
+      }
+      .timeline-dot-primary,
+      .timeline-dot-info,
+      .timeline-dot-purple {
+        background-color: $gray-500;
+        outline: 3px solid $gray-300;
+      }
+    }
+  }
+}

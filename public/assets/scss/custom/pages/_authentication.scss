@@ -1,0 +1,355 @@
+//
+//  Authentication
+//
+
+// .account-page {
+//     align-items: center;
+//     display: flex;
+//     min-height: 100vh;
+//     .account-page-bg{
+//         // background: #f8f9fb;
+//         background-size: cover;
+//         background-position: center center;
+//         min-height: 100vh;
+//         display: flex;
+//         justify-content: center;
+//         align-items: center;
+//         .pera-title {
+//             max-width: 500px;
+//             margin: auto;
+//         }
+//         .auth-image {
+//             max-width: 800px;
+//             margin: auto;
+//         }
+//     }
+// }
+// .header-box {
+//     background-color: $primary;
+// }
+// .auth-button a{
+//     color: $dark;
+//     font-weight: 500;
+//     border: 1px solid var(--bs-gray-400);
+// }
+// .saprator {
+//     position: relative;
+//     text-align: center;
+//     &::before {
+//         content: "";
+//         position: absolute;
+//         left: 0;
+//         width: 100px;
+//         top: 50%;
+//         height: 1px;
+//         background: #e5eaef;
+//     }
+//     &::after {
+//         content: "";
+//         position: absolute;
+//         right: 0;
+//         width: 100px;
+//         top: 50%;
+//         height: 1px;
+//         background: #e5eaef;
+//     }
+// }
+
+.login-left {
+  min-height: 100vh;
+  background: url("../../../images/svg/auth-bg.svg") $theme-color-gray;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 50px;
+  @media (max-width: 1400px) {
+    padding: 20px;
+  }
+  @media (max-width: 991px) {
+    min-height: 100%;
+    gap: 0px !important;
+  }
+
+  h1 {
+    position: relative;
+    @media (max-width: 991px) {
+      font-size: 18px !important;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 4px;
+      background: $white;
+      border-radius: 20px;
+      left: 50%;
+      transform: translate(-50%);
+      bottom: -11px;
+    }
+  }
+
+  p {
+    font-size: 16px;
+
+    @media (max-width: 767px) {
+      font-size: 14px;
+      text-align: center;
+    }
+  }
+  .logo {
+    img {
+      height: 70px;
+      width: 70px;
+
+      @media (max-width: 991px) {
+        height: 50px;
+        width: 50px;
+      }
+    }
+  }
+  .logo-animation {
+    position: relative;
+    width: 300px;
+    height: 300px;
+
+    .logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      border: 2px solid $gray-600;
+      border-radius: 50%;
+    }
+
+    .icon-animation {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      width: 300px;
+      height: 300px;
+      border: 2px dashed $gray-600;
+      animation: circle-rotate 20s linear infinite;
+      -webkit-animation: circle-rotate 20s linear infinite;
+
+      @keyframes circle-rotate {
+        from {
+          transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        to {
+          transform: translate(-50%, -50%) rotate(405deg);
+        }
+      }
+      .icon {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        border: 2px dashed $gray-600;
+        background-color: $theme-color-gray;
+        border-radius: 50%;
+
+        img {
+          height: 40px;
+          width: 40px;
+          animation: img-rotate 20s linear infinite;
+          -webkit-animation: img-rotate 20s linear infinite;
+
+          @keyframes img-rotate {
+            from {
+              transform: rotate(-45deg);
+            }
+
+            to {
+              transform: rotate(-405deg);
+            }
+          }
+        }
+
+        &:first-child {
+          top: 0;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          -webkit-transform: translate(-50%, -50%);
+        }
+
+        &:nth-child(2) {
+          top: 50%;
+          right: 0;
+          transform: translate(50%, -50%);
+          -webkit-transform: translate(50%, -50%);
+        }
+
+        &:nth-child(3) {
+          bottom: 0;
+          left: 50%;
+          transform: translate(-50%, 50%);
+          -webkit-transform: translate(-50%, 50%);
+        }
+
+        &:nth-child(4) {
+          top: 50%;
+          left: 0;
+          transform: translate(-50%, -50%);
+          -webkit-transform: translate(-50%, -50%);
+        }
+      }
+    }
+
+    @media (max-width: 991px) {
+      display: none;
+    }
+  }
+  .content {
+    h1 {
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        width: 30px;
+        height: 4px;
+        background: $white;
+        border-radius: 20px;
+        left: 50%;
+        transform: translate(-50%);
+        bottom: -11px;
+      }
+    }
+
+    .values-data {
+      margin-top: 35px;
+      column-count: 2;
+      li {
+        list-style: none;
+
+        span {
+          padding-right: 10px;
+          img {
+            filter: grayscale(1) brightness(200%);
+          }
+        }
+      }
+    }
+
+    @media (max-width: 991px) {
+      display: none;
+    }
+  }
+}
+.auth-main {
+  position: relative;
+  &::before {
+    position: absolute;
+    content: "";
+    background: url("../../../images/png/tree.png");
+    background-repeat: no-repeat;
+    opacity: 0.5;
+    z-index: -1;
+    bottom: 0;
+    right: 0;
+    background-size: 500px;
+    height: 460px;
+    width: 370px;
+  }
+  form {
+    width: 100%;
+    max-width: 500px;
+    .login-content {
+      .header {
+        h1 {
+          color: $theme-color-gray;
+          position: relative;
+          @media (max-width: 991px) {
+            font-size: 18px !important;
+          }
+          &::after {
+            content: "";
+            position: absolute;
+            width: 45px;
+            height: 4px;
+            background: $gray-400;
+            border-radius: 20px;
+            left: 0;
+            bottom: -12px;
+          }
+        }
+
+        p {
+          color: $grey;
+          font-size: 16px;
+
+          @media (max-width: 991px) {
+            font-size: 14px;
+          }
+        }
+      }
+      .input-filed {
+        label {
+          color: $grey;
+          font-size: 16px;
+          @media (max-width: 991px) {
+            font-size: 14px;
+          }
+        }
+
+        input {
+          display: block;
+          height: 40px;
+          border: 1px solid #d6d9e5;
+          border-radius: 5px;
+          width: 100%;
+          outline: none;
+          appearance: none;
+        }
+      }
+      .submit-btn {
+        p {
+          a {
+            color: $blue;
+            font-size: 16px;
+            font-weight: 500;
+
+            @media (max-width: 576px) {
+              font-size: 14px;
+            }
+          }
+        }
+
+        button {
+          background-color: $blue;
+          border: none;
+          height: 40px;
+          color: $white;
+          border-radius: 6px;
+        }
+
+        p {
+          margin-top: 20px;
+          color: $grey;
+          font-size: 16px;
+
+          span {
+            color: $blue;
+            font-weight: 500;
+          }
+
+          @media (max-width: 991px) {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+  }
+  .Copyright {
+    p {
+      color: $grey;
+      font-size: 16px;
+
+      @media (max-width: 991px) {
+        font-size: 14px;
+      }
+    }
+  }
+}

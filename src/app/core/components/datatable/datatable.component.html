@@ -1,0 +1,186 @@
+@if (tableService.config) {
+<div class="table-responsive table-centered">
+  <table class="table text-nowrap mb-0">
+    <thead class="bg-opacity-50">
+      <tr>
+        <th class="border-0 py-2 light-text bg-light-gray text-center" style="width: 40px;"></th>
+        @for (column of tableService.config.columnMapping | indexsort: 'index'; track $index) {
+        <th class="border-0 py-2 light-text bg-light-gray" (click)="tableService.orderAction(column.key)">
+          {{ column.label }}
+          <span class="sort" (click)="$event.stopPropagation()">
+            <i class="mdi mdi-arrow-down-thin"
+              [ngClass]="(tableService.dataFilter.orderBy?.key == column.key && tableService.dataFilter.orderBy?.value =='asc') ? 'sort-active' : ''"></i>
+            <i class="mdi mdi-arrow-up-thin"
+              [ngClass]="(tableService.dataFilter.orderBy?.key == column.key && tableService.dataFilter.orderBy?.value !='asc')  ? 'sort-active' : ''"></i>
+          </span>
+        </th>
+        }
+        @if(tableService.config.actionMapping){ <th class="border-0 py-2 light-text bg-light-gray"> Action</th> }
+      </tr>
+    </thead>
+    <tbody>
+      @if(tableService.config.isFilterable){
+      <tr>
+        <td></td>
+        @for (column of tableService.config.columnMapping | indexsort: 'index'; track $index) {
+        <td class="py-1">
+          @if (column.type === viewType.Number) {
+          <input type="number" class="form-control form-control-sm"
+            [ngModel]="tableService.dataFilter.filter[$index][column.key]"
+            (ngModelChange)="tableService.filterAction($event, column)">
+          }
+          @else if (column.type === viewType.Select) {
+          <select class="form-select form-select-sm" [ngModel]="tableService.dataFilter.filter[$index][column.key]"
+            (ngModelChange)="tableService.filterAction($event, column)">
+            <option value="">All</option>
+            @for (option of column.options; track $index) {
+            <option [value]="option.key">{{ option.value }}</option>
+            }
+          </select>
+          }
+          @else if (column.type === viewType.Boolean) {
+          <div class="form-check generic-check">
+            <input type="checkbox" class="form-check-input" triStateCheck
+              [ngModel]="tableService.dataFilter.filter[$index][column.key]"
+              (triStateChange)="tableService.filterAction($event, column)" [id]="column.key">
+            <label [for]="column.key" class="form-check-label">
+              {{tableService.dataFilter.filter[$index][column.key]}}
+            </label>
+          </div>
+          }
+          @else if (column.type === viewType.Text) {
+          <input type="text" class="form-control form-control-sm"
+            [ngModel]="tableService.dataFilter.filter[$index][column.key]"
+            (ngModelChange)="tableService.filterAction($event, column)">
+          }
+          @else if (column.type === viewType.Date) {
+          <input type="date" class="form-control form-control-sm"
+            [ngModel]="tableService.dataFilter.filter[$index][column.key]"
+            (ngModelChange)="tableService.filterAction($event, column)">
+          }
+          @else {
+
+          }
+        </td>
+        }
+        @if(tableService.config.actionMapping){
+        <td class="py-1">
+          <button type="button" class="btn btn-sm btn-outline-dark me-1" (click)="tableService.clearAction()">
+            <i class="mdi mdi-filter-variant-remove"></i>{{"" |titlecase}}
+          </button>
+        </td>
+        }
+      </tr>
+      }
+
+      @for (data of tableService.viewData; track $index) {
+      <tr>
+        <td class="py-1 text-center">
+          @if (tableService.config.subTables) {
+          <button class="btn btn-sm btn-light" (click)="data.isExpanded = !data.isExpanded">
+            <i class="mdi" [ngClass]="data.isExpanded ? 'mdi-chevron-down': 'mdi-chevron-right'"></i>
+          </button>
+          }
+        </td>
+        @for (column of tableService.config.columnMapping | indexsort: 'index'; track $index) {
+        <td class="py-1">
+          <ng-container *ngTemplateOutlet="viewItem; context: { column: column, data: data}"></ng-container>
+        </td>
+        }
+        @if(tableService.config.actionMapping){
+        <td class="py-1">
+          @for (action of tableService.config.actionMapping | indexsort: 'index'; track $index) {
+          <button type="button" class="btn btn-sm {{action.class}} me-1" (click)="buttonAction(action.event,data)">
+            <i class="bx {{action.icon}}"></i> </button>
+          }
+        </td>
+        }
+      </tr>
+
+      @if(tableService.config.subTables && data['isExpanded']){
+      @for (subTable of tableService.config.subTables; track $index) {
+      <tr class="sub-tr">
+        <td [attr.colspan]="tableService.config.columnMapping.length+2" class="p-4">
+          <div class="sub-table">
+            <table class="table text-nowrap mb-0 border">
+              <thead class="bg-opacity-50">
+                <tr>
+                  @for (subColumn of subTable.columnMapping | indexsort: 'index'; track $index) {
+                  <th class="border-0 py-2 light-text bg-light-gray"> {{ subColumn.label }} </th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @if(subTable.subTableDataKey ){
+                @for (subData of data[subTable.subTableDataKey]; track $index) {
+                <tr>
+                  @for (subColumn of subTable.columnMapping | indexsort: 'index'; track $index) {
+                  <td class="py-1">
+                    <ng-container
+                      *ngTemplateOutlet="viewItem; context: { column: subColumn, data: subData}"></ng-container>
+                  </td>
+                  }
+                </tr>
+                } }
+              </tbody>
+            </table>
+          </div>
+        </td>
+      </tr>
+      }
+      } }
+    </tbody>
+  </table>
+</div>
+<div
+  class="pagination-data align-items-center justify-content-between border-top row g-0 text-center text-sm-start p-2 bg-white">
+  <div class="col-sm">
+    <div class="text-muted">
+      @if(tableService.viewData.length) {
+      Showing
+      <span class="fw-semibold">{{(tableService.dataFilter.currentPage * tableService.dataFilter.itemsPerPage) -
+        tableService.dataFilter.itemsPerPage + 1}}
+      </span>
+      to
+      <span class="fw-semibold">
+        {{ (tableService.dataFilter.currentPage * tableService.dataFilter.itemsPerPage) < tableService.viewData.length ?
+          (tableService.dataFilter.currentPage * tableService.dataFilter.itemsPerPage):tableService.viewData.length }}
+          </span>
+          of total {{tableService.config.apiData.length}} Records
+          }
+    </div>
+  </div>
+  <div class="col-sm-auto mt-3 mt-sm-0">
+    @if(tableService.config.apiData.length > tableService.dataFilter.itemsPerPage){ <ul
+      class="pagination pagination-rounded m-0">
+      <ngb-pagination [collectionSize]="tableService.dataFilter.filterCount"
+        [page]="tableService.dataFilter.currentPage" [maxSize]="5" (pageChange)="tableService.pageAction($event)"
+        [pageSize]="tableService.dataFilter.itemsPerPage">
+      </ngb-pagination>
+    </ul>
+    }
+  </div>
+</div>
+}
+<ng-template #viewItem let-column="column" let-data="data">
+  @if (column.type === viewType.Text) { {{data[column.key]}} }
+  @if (column.type === viewType.Select) { {{ data[column.key] | options: column.options }} }
+  @else if (column.type === viewType.Date) { {{data[column.key] | date:'dd MMM yyyy'}} }
+  @else if (column.type === viewType.DateTime) { {{data[column.key] | date:'dd MMM yyyy hh:mm a'}} }
+  @else if (column.type === viewType.Number) { {{ data[column.key] | number }} }
+  @else if (column.type === viewType.Boolean) { <span class="badge bg-{{data[column.key] ? 'success' : 'danger'}}">
+    {{data[column.key]}} </span> }
+  @else if (column.type === viewType.Upload && data[column.key]) {
+  <core-fileview [File]="data[column.key]" CSSClass="avatar-sm" />
+  } @else if (column.type === viewType.DayList) {
+  <ul class="d-flex align-items-center p-0 m-0">
+    @for (value of data[column.key]; let i = $index; track $index) {
+    <li>
+      <button class="days d-flex justify-content-center align-items-center border-0">
+        <span class="days-data">{{ value }}</span>
+      </button>
+    </li>
+    }
+  </ul>
+  }
+</ng-template>

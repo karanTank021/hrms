@@ -1,0 +1,111 @@
+.settings-wrapper {
+  .tab-content {
+    height: calc(100vh - 133px);
+    .tab-pane {
+      height: 100%;
+      .card {
+        height: calc(100vh - 133px);
+        .table-centered {
+          height: calc(100vh - 233px);
+        }
+      }
+    }
+  }
+}
+
+.permission-wrap {
+  .row {
+    margin: 0 -0.3rem;
+  }
+  .userscreen-table {
+    height: calc(100vh - 130px);
+    overflow: auto;
+    table {
+      thead {
+        tr {
+          border: none;
+          th,
+          td {
+            border: none;
+            border-radius: 0;
+            text-transform: capitalize;
+          }
+          th {
+            background-color: $theme-color-light-gray;
+          }
+          .save-btn {
+            background-color: $gray-500;
+            filter: opacity(0.4);
+          }
+        }
+      }
+      tbody {
+        tr {
+          td {
+            text-transform: capitalize;
+            &.td-arrow {
+              width: 3%;
+            }
+            .form-check {
+              padding-left: 0;
+              margin-bottom: 0;
+              .form-check-input {
+                margin-left: 0;
+                margin-right: 6px;
+                cursor: pointer;
+                &:checked {
+                  background-color: $gray-600;
+                  border-color: $gray-600;
+                }
+                &:focus {
+                  border-color: $gray-600;
+                  box-shadow: none;
+                }
+              }
+              .form-check-label {
+                font-size: 14px;
+              }
+            }
+          }
+          .permission-table {
+            float: right;
+            width: 97%;
+            tbody {
+              tr {
+                td {
+                  text-transform: capitalize;
+                  // background: rgb(240 241 244 / 50%);
+                  border-bottom: 0;
+                }
+                &:last-child {
+                  border-bottom-color: transparent;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .card-body {
+    .user-data-list {
+      height: calc(100vh - 180px);
+      overflow: auto;
+    }
+    .list-group {
+      .list-group-item-action {
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+// .card-body {
+//   overflow: auto;
+//   overflow-x: hidden;
+// }
+.key-group-main form {
+    height: calc(100vh - 230px) !important;
+    overflow: auto;
+    overflow-x: hidden;
+}

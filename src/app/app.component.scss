@@ -1,0 +1,822 @@
+// // @import "../../../src/app/v1/variable.scss";
+// @import "../app/v1/variable.scss";
+
+// ::ng-deep {
+//   .created-company-list-table {
+//     height: calc(100vh - 320px);
+//     overflow: auto;
+//     scrollbar-width: none;
+
+//     .profile-table {
+//       height: calc(100vh - 415px);
+//       overflow: auto;
+//       scrollbar-width: none;
+//     }
+
+//     @media (min-width: 280px) and (max-width: 575px) {
+//       height: calc(100vh - 220px);
+//     }
+
+//     table {
+//       thead {
+//         tr {
+//           position: sticky;
+//           top: 0;
+//           z-index: 2;
+
+//           th {
+//             white-space: nowrap;
+//             color: #287f71;
+//             // padding: 12px 10px;
+//             padding: 12px 20px !important;
+//             // background-color: #e9f2f1;
+//             background-color: #e9eefe;
+
+//             &:first-child {
+//               // border-radius: 5px 0 0 5px;
+//             }
+
+//             &:last-child {
+//               // border-radius: 0 5px 5px 0;
+//             }
+//           }
+//         }
+//       }
+
+//       tbody {
+//         tr {
+//           td {
+//             white-space: nowrap;
+//             color: #4a5a6b;
+//             font-weight: 500;
+//             // padding: 8px 10px;
+//             padding: 8px 20px !important;
+//             border-bottom: 1px solid #f5f6f7;
+
+//             .td-img {
+//               img {
+//                 height: 35px;
+//                 width: 35px;
+//               }
+//             }
+
+//             // .border-l {
+//             //   border-left: 1px solid #e4edf5;
+//             // }
+
+//             // .border-r {
+//             //   border-right: 1px solid #e4edf5;
+//             // }
+//           }
+//         }
+//       }
+
+//       tfoot {
+//         tr {
+//           position: sticky;
+//           bottom: 0;
+//           z-index: 2;
+
+//           td {
+//             white-space: nowrap;
+//             color: #287f71;
+//             padding: 12px 20px;
+//             background-color: #f1f1f1;
+//             font-weight: 600;
+//           }
+//         }
+//       }
+//     }
+//   }
+
+//   .filters {
+//     display: flex;
+//     align-items: center;
+//     justify-content: start;
+//     gap: 10px;
+//     // flex-wrap: wrap;
+
+//     @media (max-width: 320px) {
+//       flex-wrap: wrap !important;
+//     }
+
+//     .searchbox {
+//       position: relative;
+
+//       input {
+//         min-width: 210px;
+//         min-height: 35px;
+//         border-radius: 10px;
+//         padding: 2px 2px 2px 40px;
+//         border: 1px solid #cccccc;
+//         background-color: #ffffff;
+
+//         &:focus-visible {
+//           outline: none;
+//         }
+
+//         &:focus {
+//           border: 1px solid #287f71;
+//         }
+//       }
+
+//       svg {
+//         position: absolute;
+//         left: 20px;
+//         top: 50%;
+//         transform: translate(-50%, -50%);
+//         z-index: 1;
+//       }
+//     }
+
+//     .filter-button,
+//     .download-button {
+//       height: 35px;
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
+//       padding: 6px 18px;
+//       border-radius: 10px;
+//       border: 1px solid #cccccc;
+//       background-color: #ffffff;
+//       white-space: nowrap;
+
+//       &:hover {
+//         border: 1px solid $theme-color-light-purplue;
+//         background-color: #e0e7ff;
+
+//         p {
+//           color: $theme-color-light-purplue;
+//         }
+//       }
+
+//       &:focus-visible {
+//         outline: none;
+//       }
+
+//       p {
+//         color: #4a5a6b;
+//         font-size: 13px;
+//         font-weight: 500;
+//       }
+//     }
+//   }
+
+//   .main-card {
+//     height: calc(100vh - 95px);
+//     overflow: auto !important;
+//     scrollbar-width: none;
+//   }
+
+//   .custum-file-upload {
+//     cursor: pointer;
+//     width: 100%;
+//     height: 330px;
+//     gap: 20px;
+//     padding: 1.5rem;
+//     border-radius: 10px;
+//     border: 2px dashed #e1e1e1;
+//     background-color: #f9f9f9;
+//     box-shadow: 0px 48px 35px -48px #e8e8e8;
+
+//     .icon {
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
+
+//       svg {
+//         fill: #cccccc;
+//         height: 80px;
+//       }
+//     }
+
+//     .text {
+//       span {
+//         font-weight: 400;
+//         color: #444444;
+//       }
+//     }
+
+//     input {
+//       display: none;
+//     }
+
+//     img {
+//       height: 94px !important;
+//       width: 100% !important;
+//     }
+//   }
+
+//   .offcanvas-sidebar {
+//     height: 100vh;
+//     display: unset;
+
+//     .right-sidebar {
+//       height: 100%;
+
+//       .layout-scrollbar {
+//         height: calc(100vh - 153px);
+//         overflow: auto !important;
+//         scrollbar-width: none !important;
+//       }
+//     }
+//   }
+
+//   .card {
+//     .main-employee-info {
+
+//       //  position: sticky;
+//       //  top: 0;
+//       //  z-index: 99;
+//       //  background-color: white;
+//       .employee-profile {
+//         .emp-icon {
+//           .emp {
+//             height: 85px;
+//             width: 85px;
+//             background-color: $theme-color-light-purplue;
+//             color: #fff;
+//             border-radius: 50%;
+//             font-size: 20px;
+//             border: 5px solid $theme-color-white;
+//             box-shadow: 0 0 20px rgb(204 204 204 / 80%);
+//             // animation: pulse 1.5s infinite;
+
+//             @media (max-width: 575px) {
+//               height: 55px;
+//               width: 55px;
+//               font-size: 18px;
+//             }
+//           }
+
+//           // @keyframes pulse {
+//           //   0% {
+//           //     transform: scale(1);
+//           //     box-shadow: 0 0 0 0 $theme-color-light-purplue;
+//           //   }
+//           //   70% {
+//           //     transform: scale(1.05);
+//           //     box-shadow: 0 0 0 10px rgba(255, 94, 94, 0);
+//           //   }
+//           //   100% {
+//           //     transform: scale(1);
+//           //     box-shadow: 0 0 0 0 rgba(255, 94, 94, 0);
+//           //   }
+//           // }
+//         }
+
+//         .emp-name {
+//           h5 {
+//             font-size: 18px;
+//             color: #212529;
+//           }
+
+//           span {
+//             font-size: 14px;
+//             color: #737888;
+//           }
+//         }
+//       }
+
+//       .main-employee-time {
+//         h5 {
+//           font-size: 15px;
+
+//           &::before {
+//             position: absolute;
+//             left: 0;
+//             content: "";
+//             width: 4px;
+//             height: 24px;
+//             background: $theme-color-light-purplue;
+//             border-radius: 0 10px 10px 0;
+//           }
+//         }
+
+//         .time {
+//           border: 1px solid $theme-color-light-purplue;
+//           position: relative;
+
+//           &::before {
+//             position: absolute;
+//             content: "";
+//             top: 50%;
+//             left: 50%;
+//             transform: translate(-50%, -50%);
+//             height: 45px;
+//             color: $theme-color-light-purplue;
+//             border: 1px solid $theme-color-light-purplue;
+//           }
+
+//           .current-time {
+//             p {
+//               color: $theme-color-dark-green;
+//               font-size: 16px;
+//               font-weight: 600;
+
+//               @media (max-width: 575px) {
+//                 font-size: 14px;
+//               }
+//             }
+
+//             span {
+//               font-size: 13px;
+//               color: #212529;
+//             }
+//           }
+
+//           .Break-time {
+//             p {
+//               color: #ff0000a8;
+//               font-size: 16px;
+//               font-weight: 600;
+
+//               @media (max-width: 575px) {
+//                 font-size: 14px;
+//               }
+//             }
+
+//             span {
+//               font-size: 13px;
+//               color: #212529;
+//             }
+//           }
+//         }
+
+//         .time-btn {
+//           button {
+//             padding: 10px 13px;
+//             width: 50%;
+//             border: 2px solid $theme-color-light-purplue;
+//             color: $theme-color-light-purplue;
+//             font-weight: 600;
+//             background-color: transparent;
+//             transition: all 0.3s ease-in-out;
+//             cursor: pointer;
+
+//             &:hover {
+//               background-color: $theme-color-light-purplue;
+//               color: #fff;
+//             }
+
+//             &.filter-button.active {
+//               background-color: $theme-color-light-purplue;
+//               color: #fff;
+//               border: 1px solid $theme-color-light-purplue;
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+// .alert-popup {
+//   width: 400px;
+//   z-index: 99;
+// }
+
+// ::ng-deep .ng-select.ng-select-single .ng-select-container .ng-value-container .ng-input {
+//   top: 0 !important;
+// }
+
+// ::ng-deep input {
+//   height: 35px;
+
+//   &.date-picker {
+//     box-sizing: border-box;
+//     background-image: url(../../public/assets/images/svg/date-svg.svg);
+//     background-position: right 10px center;
+//     background-repeat: no-repeat;
+//   }
+// }
+
+// ::ng-deep .configurations-table {
+//   height: calc(100vh - 335px);
+//   overflow: auto;
+//   scrollbar-width: none;
+// }
+
+// // add-sidebar
+
+// ::ng-deep .add-sidebar {
+//   @media (max-width: 768px) {
+//     width: 100% !important;
+//   }
+
+//   .layout-scrollbar {
+//     height: calc(100vh - 200px);
+//     overflow: auto;
+//     scrollbar-width: none;
+//   }
+
+//   .createNavigation-body {
+//     flex: unset;
+
+//     .common-input {
+//       label {
+//         color: #444444;
+//         font-size: 14px;
+//         line-height: 1.4;
+//       }
+
+//       input[type="text"] {
+//         padding: 5px;
+//         min-height: 35px;
+//         border-radius: 6px;
+//         border: 1px solid #cccccc;
+
+//         &:focus-visible {
+//           outline: none;
+//         }
+
+//         &.file-input {
+//           height: 35px !important;
+//         }
+//       }
+
+//       ng-select {
+//         .ng-select-container {
+//           border-radius: 6px;
+
+//           .ng-input {
+//             input {
+//               border: none;
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+// ::ng-deep .add-emp-detail {
+//   width: 950px !important;
+
+//   @media (max-width: 768px) {
+//     width: 100% !important;
+//   }
+
+//   .layout-scrollbar {
+//     height: calc(100vh - 200px);
+//     overflow: auto;
+//     scrollbar-width: none;
+//   }
+
+//   .createCompany-body {
+//     flex: unset;
+
+//     .common-input {
+//       label {
+//         color: #444444;
+//         font-size: 14px;
+//         line-height: 1.4;
+//       }
+
+//       input[type="text"] {
+//         padding: 5px;
+//         min-height: 35px;
+//         border-radius: 6px;
+//         border: 1px solid #cccccc;
+
+//         &:focus-visible {
+//           outline: none;
+//         }
+
+//         &.file-input {
+//           height: 35px !important;
+//         }
+//       }
+
+//       ng-select {
+//         .ng-select-container {
+//           border-radius: 6px;
+
+//           .ng-input {
+//             input {
+//               border: none;
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+// ::ng-deep .card-header {
+//   height: 75px;
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+// }
+
+// // ---------------new----------------------
+// ::ng-deep .modal-header {
+//   height: 60px !important;
+// }
+
+// ::ng-deep .employee-table {
+//   height: calc(100vh - 154px);
+//   overflow: auto;
+//   scrollbar-width: none;
+// }
+
+// ::ng-deep .profile-table {
+//   height: calc(100vh - 418px);
+//   overflow: auto;
+//   scrollbar-width: none;
+// }
+
+// ::ng-deep .form-group-wrapper {
+//   &:not(:last-child) {
+//     margin: 0 0 15px;
+//   }
+
+//   .form-group-main {
+//     border-radius: 5px;
+
+//     .ng-select {
+//       .ng-value-container {
+//         padding: 10px 18px;
+
+//         .ng-value {
+//           .ng-value-label {
+//             font-size: 15px;
+//             font-weight: 400;
+//             line-height: 1.5;
+//           }
+//         }
+//       }
+
+//       ng-dropdown-panel {
+//         .scroll-host {
+//           scrollbar-width: none;
+//         }
+
+//         .ng-dropdown-panel-items {
+//           .ng-option {
+//             .ng-option-label {
+//               font-size: 15px;
+//               font-weight: 400;
+//               line-height: 1.5;
+//             }
+//           }
+//         }
+//       }
+//     }
+
+//     .ng-select-opened {
+//       .ng-select-container {
+//         border-color: $theme-color-light-purplue !important;
+
+//         .ng-value-container {
+//           padding: 10px 18px;
+
+//           .ng-input {
+//             input {
+//               display: none;
+//             }
+//           }
+//         }
+//       }
+//     }
+
+//     input.form-control,
+//     textarea.form-control {
+//       border-radius: 5px;
+//       height: 50px;
+//       color: $theme-color-light;
+//       box-shadow: none;
+//       border-radius: 8px;
+//       padding: 10px 22px !important;
+
+//       &::placeholder {
+//         color: #a0a3a7;
+
+//         opacity: 1;
+//         visibility: visible;
+//       }
+
+//       &:not(:placeholder-shown) {
+//         border-color: $theme-color-light-purplue;
+
+//         &.error {
+//           border-color: red !important;
+
+//           &::placeholder {
+//             color: red !important;
+//           }
+
+//           &~label {
+//             color: red !important;
+//           }
+//         }
+
+//         &::placeholder {
+//           opacity: 0;
+//           visibility: hidden;
+//         }
+
+//         &~label {
+//           transform: translateY(0px) !important;
+//           top: -0.9px !important;
+//           color: $theme-color-light-purplue;
+//           opacity: 1;
+//           visibility: visible;
+//         }
+//       }
+
+//       &:focus {
+//         border-color: $theme-color-light-purplue;
+
+//         &.error {
+//           border-color: red !important;
+
+//           &::placeholder {
+//             color: red !important;
+//           }
+
+//           &~label {
+//             color: red !important;
+//           }
+//         }
+
+//         &::placeholder {
+//           opacity: 0;
+//           visibility: hidden;
+//         }
+
+//         &~label {
+//           transform: translateY(0) !important;
+//           top: -0.9px !important;
+//           color: $theme-color-light-purplue !important;
+//           opacity: 1;
+//           visibility: visible;
+//         }
+//       }
+
+//       &~label {
+//         font-size: 14px;
+//         color: #a0a3a7;
+//         top: 50%;
+//         transform: translateY(-50%);
+//         padding: 0 8px;
+//         transition: all 0.3s ease-in-out;
+//         left: 16px;
+//         opacity: 0;
+//         visibility: hidden;
+//         display: inline-block;
+//       }
+//     }
+
+//     .ng-select {
+//       &.ng-select-disabled {
+//         .ng-select-container {
+//           background: #e9ecef;
+//         }
+//       }
+
+//       &.ng-select-focused,
+//       &.ng-select-opened {
+//         .ng-select-container {
+//           border-color: $theme-color-light-purplue !important;
+//         }
+
+//         .ng-placeholder {
+//           opacity: 0;
+//           visibility: hidden;
+//         }
+
+//         &~label {
+//           font-size: 12px;
+//           transform: translateY(0) !important;
+//           top: -8.9px !important;
+//           color: $theme-color-light-purplue !important;
+//           opacity: 1;
+//           visibility: visible;
+//         }
+//       }
+
+//       &~label {
+//         color: #a0a3a7;
+//         top: 50%;
+//         transform: translateY(-50%);
+//         padding: 0 0.25rem;
+//         transition: all 0.3s ease-in-out;
+//         left: 16px;
+//         z-index: 9999;
+//         opacity: 0;
+//         visibility: hidden;
+//         display: inline-block;
+//       }
+
+//       .ng-placeholder {
+//         color: #a0a3a7;
+
+//         opacity: 1;
+//         visibility: visible;
+//       }
+
+//       .ng-has-value {
+//         border-color: $theme-color-light-purplue !important;
+//       }
+
+//       &:has(> .ng-has-value) {
+//         &~label {
+//           transform: translateY(0) !important;
+//           top: -8.9px !important;
+//           color: $theme-color-light-purplue;
+//           opacity: 1;
+//           visibility: visible;
+//         }
+//       }
+
+//       .ng-select-container {
+//         height: 40px !important;
+//         border-radius: 8px;
+//         border: 1px solid #cccccc;
+//         transition: all 0.5s;
+
+//         &:hover {
+//           transition: all 0.5s;
+//         }
+//       }
+//     }
+//   }
+// }
+
+// ::ng-deep {
+//   .u_input {
+//     position: relative;
+//   }
+
+//   .u_input input {
+//     height: 40px !important;
+//     border-radius: 8px;
+//     border: 1px solid #cccccc;
+//     transition: all 0.5s;
+//   }
+
+//   .u_input label {
+//     color: #a0a3a7;
+//     font-weight: 400;
+//     position: absolute;
+//     top: 50%;
+//     left: 0;
+//     transform: translate(13px, -50%);
+//     transition: 0.2s linear;
+//     background-color: #fff;
+//     padding: 2px 6px;
+//     pointer-events: none;
+//   }
+
+//   .u_input input:focus-within~label,
+//   .u_input input:focus~label {
+//     font-size: 12px;
+//     line-height: 14px;
+//     color: $theme-color-light-purplue;
+//     top: -8px;
+//     transform: translate(13px);
+//   }
+
+//   .u_input input:focus,
+//   .u_input input:focus-within {
+//     border-color: $theme-color-light-purplue;
+//   }
+// }
+
+// ::ng-deep .form-check-input:checked {
+//   background-color: $theme-color-light-purplue !important;
+//   border-color: $theme-color-light-purplue !important;
+// }
+
+// ::ng-deep .new-ng-select.ng-select.ng-select-single {
+//   .ng-select-container {
+//     height: 35px !important;
+//     border-radius: 8px;
+//     transition: all 0.5s;
+//   }
+// }
+
+// // ::ng-deep ::-webkit-scrollbar {
+// //   width: 3px !important;
+// //   height: 3px !important;
+// //   // background-color: #5379f6 !important;
+// //   background-color: #e9eefe !important;
+// // }
+
+// ::ng-deep ::-webkit-scrollbar-track {
+//   -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+//   border-radius: 50px;
+// }
+
+// ::ng-deep ::-webkit-scrollbar {
+//   width: 3px;
+//   height: 3px;
+// }
+
+// ::ng-deep ::-webkit-scrollbar-thumb {
+//   border-radius: 50px;
+//   border: 2px solid #5379f6;
+//   border: 2px solid #888888;
+// }

@@ -1,0 +1,155 @@
+<!-- <div class=" main-register-wrapper">
+  <div class="main-register position-relative z-3 p-0">
+    <div class="d-flex align-items-center register-wrapper bg-white p-0 w-100">
+      <div class="register-img w-50">
+        <div class="register-img-bg d-flex align-items-center justify-content-between flex-column p-5">
+          <div class="text-center">
+            <h1 class="light-purplue-text">Welcome to Qhrms</h1>
+            <p class="light-purplue-text fs-20">Sign In To Your Account</p>
+          </div>
+          <section class="main-container">
+            <div class="main">
+              <div class="big-circle">
+                <div class="icon-block-big">
+                  <img src="https://www.yudiz.com/codepen/animated-portfolio/web-dev-icon.png" alt="web design icon" />
+                </div>
+                <div class="icon-block-big">
+                  <img src="https://www.yudiz.com/codepen/animated-portfolio/game-design-icon.png"
+                    alt="game design icon" />
+                </div>
+                <div class="icon-block-big">
+                  <img src="https://www.yudiz.com/codepen/animated-portfolio/game-dev-icon.png" alt="game dev icon" />
+                </div>
+              </div>
+              <div class="circle">
+                <div class="icon-block">
+                  <img src="https://www.yudiz.com/codepen/animated-portfolio/app-icon.png" alt="app icon" />
+                </div>
+                <div class="icon-block">
+                  <img src="https://www.yudiz.com/codepen/animated-portfolio/blockchain-icon.png"
+                    alt="blockchain icon" />
+                </div>
+                <div class="icon-block">
+                  <img src="https://www.yudiz.com/codepen/animated-portfolio/arvr-icon.png" alt="ar-vr icon" />
+                </div>
+              </div>
+              <div class="center-logo">
+                <img src="assets/images/favicon.png" alt="" width="70">
+              </div>
+            </div>
+          </section>
+          <h3 class="light-purplue-text fs-20">WWW.yoursite.com</h3>
+        </div>
+      </div>
+      <div class="register-details w-75 d-flex align-items-center justify-content-center">
+        <div class="cards p-0 mb-0 bg-white w-50">
+          <div class="card-body p-0">
+            <div class="auth-title-section mb-3 text-center">
+              <h3 class="text-dark fs-25 fw-medium mb-2">Create New Account</h3>
+              <p class="text-dark text-capitalize fs-14 mb-0">
+                Let's register and connect with your co-workers to get the things done together and faster.
+              </p>
+            </div>
+            <div class="pt-0">
+              <form action="index.html" class="form-register">
+                <div class="form-group ">
+                  <label for="username" class="form-label">Username</label>
+                  <input class="form-control" name="username" type="text" id="username" required=""
+                    placeholder="Enter your Username" />
+                </div>
+
+                <div class="form-group ">
+                  <label for="emailaddress" class="form-label">Email address</label>
+                  <input class="form-control" type="email" id="emailaddress" required=""
+                    placeholder="Enter your email" />
+                </div>
+
+                <div class="form-group ">
+                  <label for="password" class="form-label">Password</label>
+                  <input class="form-control" type="password" required="" id="password"
+                    placeholder="Enter your password" />
+                </div>
+                <div class="form-group ">
+                  <label for="companyname" class="form-label">Company Name</label>
+                  <input class="form-control" type="password" required="" id="password" placeholder="Company Name" />
+                </div>
+                <div class="form-group ">
+                  <label for="mobilenumber" class="form-label">Phone Number</label>
+                  <input class="form-control" type="" required="" id="password" placeholder="Phone Number" />
+                </div>
+                <div class="form-group d-flex ">
+                  <div class="">
+                    <div class="form-check">
+                      <input type="checkbox" class="form-check-input" id="checkbox-signin" />
+                      <label class="form-check-label" for="checkbox-signin">I agree to
+                        the
+                        <a href="javascript:void(0);" class="light-purplue-text fw-medium">
+                          Terms and Conditions</a></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group mb-0 row">
+                  <div class="">
+                    <div class="d-grid">
+                      <button class="btn register-btn bg-light-purplue white-text border-light-purplue" type="submit">
+                        Register
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-center text-muted mb-0 mt-2">
+                  <p class="mb-0">
+                    Already have an account ?<a type="button" class="light-purplue-text ms-2 fw-medium"
+                      [routerLink]="['/auth']">Login here</a>
+                  </p>
+                </div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div class="auth-main d-flex flex-column h-100">
+  <div class="p-3 d-flex flex-column align-items-center justify-content-center h-100">
+    <form action="">
+      <div class="login-content">
+        <div class="header">
+          <h1 class="fs-2 mb-0">Create New Account</h1>
+          <p class="py-3 mb-0">Let's register and connect with your co-workers to get the things done together and faster.
+          </p>
+        </div>
+        <div class="input-filed mt-2">
+          <div class="d-flex flex-column mb-2">
+            <label class="mb-1">First Name</label>
+            <input type="text">
+          </div>
+          <div class="d-flex flex-column mb-2">
+            <label class="mb-1">Last Name</label>
+            <input type="text">
+          </div>
+          <div class="d-flex flex-column mb-2">
+            <label class="mb-1">Email Address</label>
+            <input type="email">
+          </div>
+          <div class="d-flex flex-column mb-2">
+            <label class="mb-1">Comapny Name</label>
+            <input type="text">
+          </div>
+        </div>
+        <div class="submit-btn mt-3">
+          <button type="submit" class="w-100">Sign Up</button>
+          <p class="text-center">Already have an account?
+            <a (click)="goToSignin()" class="text-primary text-decoration-underline cursor-pointer-custom">Sign In</a>
+          </p>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="Copyright text-center">
+    <p>Copyright © 2020-2025 Syfrox Company. All rights reserved.</p>
+  </div>
+</div>
